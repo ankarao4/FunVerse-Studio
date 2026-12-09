@@ -8,7 +8,7 @@
   <img alt="Platforms" src="https://img.shields.io/badge/platform-web%20%7C%20desktop-6f42c1">
 </p>
 
-FunVerse Studio is an open-source, free-first creative studio foundation. **The current release is Phase 1**: a responsive React dashboard, FastAPI service, SQLite project metadata, and an Electron development shell.
+FunVerse Studio is an open-source, free-first creative studio foundation. **The current release is Phase 1**: a responsive React dashboard, FastAPI service, SQLite project metadata, and an Electron desktop development shell.
 
 > **Early development:** AI generation, Blender automation, timeline editing, CGI/VFX, and audio production are planned modules, not shipped features.
 
@@ -17,7 +17,7 @@ FunVerse Studio is an open-source, free-first creative studio foundation. **The 
 - **Web:** React 18, TypeScript, Vite
 - **API:** FastAPI, Pydantic
 - **Local metadata:** SQLite
-- **Desktop shell:** Electron (development shell)
+- **Desktop shell:** Electron development shell
 - **Deployment:** Docker and Render Blueprint
 
 ## Repository layout
@@ -43,7 +43,9 @@ python -m pip install -r backend/requirements.txt
 npm install
 ```
 
-Run the API and web app in separate terminals:
+### Run the web app
+
+Start the API and Vite server in separate terminals:
 
 ```bash
 # Terminal 1
@@ -58,7 +60,15 @@ npm run web
 
 Open http://127.0.0.1:5173. API documentation: http://127.0.0.1:8765/docs.
 
-For the Electron development shell, keep the API and Vite server running and execute `npm run desktop` in a third terminal. This is not yet a packaged desktop installer.
+### Run the desktop shell
+
+With dependencies installed and your Python virtual environment active, run:
+
+```bash
+npm run desktop
+```
+
+This starts the local API, Vite development server, and Electron shell together. It is a development workflow, not yet a packaged desktop installer.
 
 ## Quality checks
 
