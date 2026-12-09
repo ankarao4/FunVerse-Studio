@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: funverse-studio
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: FUNVERSE_DATABASE
+        value: /tmp/funverse_studio.db

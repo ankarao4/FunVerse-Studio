@@ -1,7 +1,9 @@
 from datetime import datetime,timezone
+from pathlib import Path
 from uuid import uuid4
 from fastapi import FastAPI,HTTPException,Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from .database import initialize_database,connection
 from .schemas import ProjectCreate,ProjectRead
 app=FastAPI(title="FunVerse Studio API",version="0.1.0")
@@ -33,3 +35,8 @@ def delete_project(project_id:str):
     with connection() as db: cur=db.execute("DELETE FROM projects WHERE id=?",(project_id,)); db.commit()
     if cur.rowcount==0: raise HTTPException(404,"Project not found.")
     return Response(status_code=204)
+
+# Serve the production Vite build from the same origin as the API.
+web_dist=Path(__file__).resolve().parent.parent/"apps"/"web"/"dist"
+if web_dist.exists():
+    app.mount("/",StaticFiles(directory=web_dist,html=True),name="web")

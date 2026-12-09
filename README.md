@@ -5,25 +5,22 @@ Free-first creative studio foundation for web and desktop.
 ## Phase 1
 React + TypeScript dashboard, FastAPI backend, SQLite project storage, Electron desktop development shell, responsive professional dark interface. AI generation, Blender animation, video editing, VFX and audio tools are later phases, not yet implemented.
 
-## Requirements
-Node.js 20+, Python 3.10+, npm.
-
-## Setup
+## Run locally
+Requirements: Node.js 20+, Python 3.10+, npm.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r backend/requirements.txt
 npm install
 ```
-Terminal 1: `npm run backend`
-Terminal 2: `npm run web`
-Open http://localhost:5173
+Run `npm run backend` and `npm run web` in separate terminals. Open http://localhost:5173.
 
-Desktop development: keep the Python environment active and run `npm run desktop`.
+## Deploy on Render
+The repository includes a Docker-based Render Blueprint. In Render, choose **New + → Blueprint**, connect this repository, and select `render.yaml`. Render builds the React frontend into a Docker image and runs FastAPI, serving both from one HTTPS origin.
 
-API: GET /api/health, GET /api/projects, POST /api/projects, GET /api/projects/{id}, DELETE /api/projects/{id}. Docs: http://127.0.0.1:8765/docs.
+Health endpoint: `/api/health`. API docs: `/docs`.
 
-SQLite data is stored in backend/data/funverse_studio.db. Electron is currently a development shell; installers and bundled Python are future work. Backend binds to localhost. Do not expose it publicly without security hardening.
+**Storage note:** The free Render web service uses an ephemeral filesystem. The current SQLite database is suitable for a demo only; its contents may be lost when the service restarts or redeploys. Use a persistent disk (paid plan) or migrate to PostgreSQL before storing important projects.
 
 ## Roadmap
 1 Foundation · 2 Blender/3D · 3 AI engine · 4 Video editing · 5 CGI/VFX · 6 Audio · 7 2D/2.5D · 8 Motion graphics · 9 Content creator · 10 Testing/release
