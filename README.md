@@ -1,28 +1,102 @@
 # FunVerse Studio
 
-Free-first creative studio foundation for web and desktop.
+<p align="center"><strong>A free-first creative workspace for animation and visual storytelling.</strong></p>
+<p align="center">
+  <a href="https://github.com/ankarao4/FunVerse-Studio/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ankarao4/FunVerse-Studio/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Status" src="https://img.shields.io/badge/status-early%20development-orange">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-blue">
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-web%20%7C%20desktop-6f42c1">
+</p>
 
-## Phase 1
-React + TypeScript dashboard, FastAPI backend, SQLite project storage, Electron desktop development shell, responsive professional dark interface. AI generation, Blender animation, video editing, VFX and audio tools are later phases, not yet implemented.
+FunVerse Studio is an open-source, free-first creative studio foundation. **The current release is Phase 1**: a responsive React dashboard, FastAPI service, SQLite project metadata, and an Electron development shell.
 
-## Run locally
-Requirements: Node.js 20+, Python 3.10+, npm.
+> **Early development:** AI generation, Blender automation, timeline editing, CGI/VFX, and audio production are planned modules, not shipped features.
+
+## Current stack
+
+- **Web:** React 18, TypeScript, Vite
+- **API:** FastAPI, Pydantic
+- **Local metadata:** SQLite
+- **Desktop shell:** Electron (development shell)
+- **Deployment:** Docker and Render Blueprint
+
+## Repository layout
+
+```text
+apps/web       React + TypeScript interface
+apps/desktop   Electron development shell
+backend        FastAPI routes and SQLite persistence
+docs           Project documentation
+scripts        Local setup helpers
+```
+
+## Quick start
+
+Requirements: Node.js 20+, npm, Python 3.10+.
+
 ```bash
+git clone https://github.com/ankarao4/FunVerse-Studio.git
+cd FunVerse-Studio
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r backend/requirements.txt
 npm install
 ```
-Run `npm run backend` and `npm run web` in separate terminals. Open http://localhost:5173.
 
-## Deploy on Render
-The repository includes a Docker-based Render Blueprint. In Render, choose **New + → Blueprint**, connect this repository, and select `render.yaml`. Render builds the React frontend into a Docker image and runs FastAPI, serving both from one HTTPS origin.
+Run the API and web app in separate terminals:
 
-Health endpoint: `/api/health`. API docs: `/docs`.
+```bash
+# Terminal 1
+source .venv/bin/activate
+npm run backend
+```
 
-**Storage note:** The free Render web service uses an ephemeral filesystem. The current SQLite database is suitable for a demo only; its contents may be lost when the service restarts or redeploys. Use a persistent disk (paid plan) or migrate to PostgreSQL before storing important projects.
+```bash
+# Terminal 2
+npm run web
+```
+
+Open http://127.0.0.1:5173. API documentation: http://127.0.0.1:8765/docs.
+
+For the Electron development shell, keep the API and Vite server running and execute `npm run desktop` in a third terminal. This is not yet a packaged desktop installer.
+
+## Quality checks
+
+```bash
+python -m pip install -r backend/requirements-dev.txt
+python -m pytest -q
+npm run build
+```
+
+GitHub Actions runs backend tests and the frontend production build for pushes and pull requests.
+
+## Render deployment
+
+Create a Render Blueprint from this repository and let Render read `render.yaml`. The Docker image builds the Vite frontend and serves it with FastAPI from one web service. Check `/api/health` after deployment.
+
+**Data warning:** Render's free filesystem is ephemeral. The current SQLite database is suitable for demos only and may be lost after restarts or redeployments. Do not store important project data until persistent storage or managed PostgreSQL is configured. See [Render Blueprint documentation](https://render.com/docs/blueprint-spec).
 
 ## Roadmap
-1 Foundation · 2 Blender/3D · 3 AI engine · 4 Video editing · 5 CGI/VFX · 6 Audio · 7 2D/2.5D · 8 Motion graphics · 9 Content creator · 10 Testing/release
 
-MIT License.
+1. Foundation (current)
+2. Blender and 3D integration
+3. Optional local AI integrations
+4. Video editing timeline
+5. CGI and VFX
+6. Audio and voiceover
+7. 2D, 2.5D, and stop-motion
+8. Motion graphics
+9. Creator workflows
+10. Packaging, testing, and release hardening
+
+## Project principles
+
+- Prefer free and open-source tools where practical.
+- Keep paid APIs optional.
+- Be transparent about hardware and model limitations.
+- Do not label planned modules as working features.
+- Keep credentials, generated media, model weights, and local databases out of Git.
+
+## Community and security
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes. Follow [SECURITY.md](SECURITY.md) for vulnerability reports. The project is licensed under the [MIT License](LICENSE).
