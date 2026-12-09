@@ -2,6 +2,10 @@
 
 Free-first creative studio foundation for web and desktop.
 
+## Live website
+
+[Open FunVerse Studio](https://funverse-studio-djz0.onrender.com)
+
 ## Phase 1
 React + TypeScript dashboard, FastAPI backend, SQLite project storage, Electron desktop development shell, responsive professional dark interface. AI generation, Blender animation, video editing, VFX and audio tools are later phases, not yet implemented.
 
