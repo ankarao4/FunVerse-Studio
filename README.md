@@ -12,6 +12,10 @@ FunVerse Studio is an open-source, free-first creative studio foundation. **The 
 
 > **Early development:** AI generation, Blender automation, timeline editing, CGI/VFX, and audio production are planned modules, not shipped features.
 
+## Live website
+
+**FunVerse Studio:** [https://funverse-studio-djz0.onrender.com](https://funverse-studio-djz0.onrender.com)
+
 ## Current stack
 
 - **Web:** React 18, TypeScript, Vite
