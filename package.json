@@ -1,0 +1,19 @@
+{
+  "name": "funverse-studio",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "apps/desktop"
+  ],
+  "scripts": {
+    "web": "npm run dev --workspace @funverse/web",
+    "build": "npm run build --workspace @funverse/web",
+    "backend": "python -m uvicorn backend.main:app --host 127.0.0.1 --port 8765 --reload",
+    "desktop": "npm run start --workspace @funverse/desktop"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "wait-on": "^8.0.2"
+  }
+}

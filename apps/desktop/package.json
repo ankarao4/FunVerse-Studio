@@ -1,0 +1,15 @@
+{
+  "name": "@funverse/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "concurrently -k npm:backend npm:wait-web npm:electron",
+    "backend": "cd ../.. && python -m uvicorn backend.main:app --host 127.0.0.1 --port 8765",
+    "wait-web": "wait-on http://127.0.0.1:5173",
+    "electron": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.2.1"
+  }
+}

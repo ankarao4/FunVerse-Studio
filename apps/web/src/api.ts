@@ -1,0 +1,4 @@
+export type ProjectType='General'|'3D Animation'|'Video'|'VFX'|'Audio'|'2D Animation'
+export interface Project{id:string;name:string;project_type:ProjectType;description:string;created_at:string;updated_at:string}
+async function call<T>(path:string,init?:RequestInit):Promise<T>{const r=await fetch('/api'+path,{...init,headers:{'Content-Type':'application/json',...init?.headers}});if(!r.ok){const b=await r.json().catch(()=>({}));throw new Error(b.detail||'API request failed')}if(r.status===204)return undefined as T;return r.json()}
+export const api={health:()=>call<{status:string}>('/health'),projects:()=>call<Project[]>('/projects'),create:(v:{name:string;project_type:ProjectType;description:string})=>call<Project>('/projects',{method:'POST',body:JSON.stringify(v)}),remove:(id:string)=>call<void>('/projects/'+id,{method:'DELETE'})}
